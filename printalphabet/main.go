@@ -3,7 +3,7 @@ package main
 import "github.com/01-edu/z01"
 
 func main() {
-	for r := 'a'; <= 'z'; r++ {
+	for r := 'a'; r <= 'z'; r++ {
 		z01.PrintRune(r)
 	}
 	z01.PrintRune('\n')
