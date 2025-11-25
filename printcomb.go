@@ -1,11 +1,12 @@
 package piscine
 
 import "github.com/01-edu/z01"
+
 // Recursive solution
 func PrintComb() {
-	// In GO you cannot do this: 
+	// In GO you cannot do this:
 	// x := func() {
-    // x() // ❌ Go says: “I don’t know x yet!”
+	// x() // ❌ Go says: “I don’t know x yet!”
 	// }
 	var generate func(start rune, depth int, combo [3]rune)
 
