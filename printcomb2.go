@@ -3,16 +3,16 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintComb2() {
-	var i, j int = 0, 1
-
+	i := 0
+	j := 1
 	for i <= 98 {
 		// print first number
-		z01.PrintRune('0' + i/10)
-		z01.PrintRune('0' + i%10)
+		z01.PrintRune(rune('0' + i/10))
+		z01.PrintRune(rune('0' + i%10))
 		z01.PrintRune(' ')
 		// print second number
-		z01.PrintRune('0' + j/10)
-		z01.PrintRune('0' + j%10)
+		z01.PrintRune(rune('0' + j/10))
+		z01.PrintRune(rune('0' + j%10))
 		// print comma-space except last combination
 		if i != 98 || j != 99 {
 			z01.PrintRune(',')
