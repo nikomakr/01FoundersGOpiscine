@@ -35,4 +35,6 @@ func PrintComb() {
 
 	var buffer [3]rune
 	generate('0', 0, buffer)
+
+	z01.PrintRune('\n')
 }
