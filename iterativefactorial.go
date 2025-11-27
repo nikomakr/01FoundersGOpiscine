@@ -9,11 +9,12 @@ func IterativeFactorial(nb int) int {
 	}
 
 	result := 1
-	i := 1
-	// while-style loop
-	for i <= nb {
+	for i := 1; i <= nb; i++ {
+		// Check for potential overflow before multiplying
+		if result > (int(^uint(0)>>1) / i) {
+			return 0
+		}
 		result *= i
-		i++
 	}
 	return result
 }
