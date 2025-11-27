@@ -9,8 +9,11 @@ func IterativeFactorial(nb int) int {
 	}
 
 	result := 1
-	for i := 1; i <= nb; i++ {
+	i := 1
+	// while-style loop
+	for i <= nb {
 		result *= i
+		i++
 	}
 	return result
 }
