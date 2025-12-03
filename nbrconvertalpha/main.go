@@ -28,10 +28,12 @@ func main() {
 		upper = true
 		args = args[1:]
 	}
+	printed := false
 	for _, a := range args {
 		n, ok := atoi(a)
 		if !ok || n < 1 || n > 26 {
 			z01.PrintRune(' ')
+			printed = true
 			continue
 		}
 		if upper {
@@ -39,6 +41,9 @@ func main() {
 		} else {
 			z01.PrintRune(rune('a' + n - 1))
 		}
+		printed = true
 	}
-	z01.PrintRune('\n')
+	if printed {
+		z01.PrintRune('\n')
+	}
 }
