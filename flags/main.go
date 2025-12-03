@@ -38,6 +38,7 @@ func main() {
 	insertVal := ""
 	order := false
 	var base string
+	baseSet := false
 
 	for _, arg := range args {
 		if arg == "--help" || arg == "-h" {
@@ -52,10 +53,11 @@ func main() {
 			order = true
 		} else {
 			base = arg
+			baseSet = true
 		}
 	}
 
-	if base == "" {
+	if !baseSet && insertVal == "" {
 		printHelp()
 		return
 	}
