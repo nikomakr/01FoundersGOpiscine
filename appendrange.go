@@ -2,9 +2,9 @@ package piscine
 
 func AppendRange(min, max int) []int {
 	if min >= max {
-		return []int{}
+		return nil
 	}
-	res := []int{}
+	var res []int
 	for i := min; i < max; i++ {
 		res = append(res, i)
 	}
