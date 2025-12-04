@@ -18,23 +18,28 @@ func main() {
 		'A': true, 'E': true, 'I': true, 'O': true, 'U': true,
 	}
 
-	for ai, arg := range args {
-		// Extract vowels from this argument only
-		var vowels []rune
+	// Extract ALL vowels from ALL arguments
+	var vowels []rune
+	for _, arg := range args {
 		for _, r := range arg {
 			if vowelMap[r] {
 				vowels = append(vowels, r)
 			}
 		}
+	}
 
-		// Reverse vowels slice
-		for i, j := 0, len(vowels)-1; i < j; i, j = i+1, j-1 {
-			vowels[i], vowels[j] = vowels[j], vowels[i]
-		}
+	// Reverse the vowels slice
+	i, j := 0, len(vowels)-1
+	for i < j {
+		vowels[i], vowels[j] = vowels[j], vowels[i]
+		i++
+		j--
+	}
 
-		// Replace vowels with reversed ones
+	// Replace vowels in all arguments with reversed vowels
+	idx := 0
+	for ai, arg := range args {
 		runes := []rune(arg)
-		idx := 0
 		for ri, r := range runes {
 			if vowelMap[r] {
 				runes[ri] = vowels[idx]
