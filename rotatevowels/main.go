@@ -12,50 +12,42 @@ func main() {
 		z01.PrintRune('\n')
 		return
 	}
+
 	vowelMap := map[rune]bool{
 		'a': true, 'e': true, 'i': true, 'o': true, 'u': true,
 		'A': true, 'E': true, 'I': true, 'O': true, 'U': true,
 	}
-	var vowels []rune
-	for _, a := range args {
-		for _, r := range a {
+
+	for ai, arg := range args {
+		// Extract vowels from this argument only
+		var vowels []rune
+		for _, r := range arg {
 			if vowelMap[r] {
 				vowels = append(vowels, r)
 			}
 		}
-	}
-	if len(vowels) == 0 {
-		// print arguments unchanged
-		for i, a := range args {
-			for _, r := range a {
-				z01.PrintRune(r)
-			}
-			if i != len(args)-1 {
-				z01.PrintRune(' ')
-			}
+
+		// Reverse vowels slice
+		for i, j := 0, len(vowels)-1; i < j; i, j = i+1, j-1 {
+			vowels[i], vowels[j] = vowels[j], vowels[i]
 		}
-		z01.PrintRune('\n')
-		return
-	}
-	// reverse vowels slice
-	i, j := 0, len(vowels)-1
-	for i < j {
-		vowels[i], vowels[j] = vowels[j], vowels[i]
-		i++
-		j--
-	}
-	idx := 0
-	for ai, a := range args {
-		runes := []rune(a)
+
+		// Replace vowels with reversed ones
+		runes := []rune(arg)
+		idx := 0
 		for ri, r := range runes {
 			if vowelMap[r] {
 				runes[ri] = vowels[idx]
 				idx++
 			}
 		}
+
+		// Print the modified argument
 		for _, r := range runes {
 			z01.PrintRune(r)
 		}
+
+		// Print space between arguments (but not after the last one)
 		if ai != len(args)-1 {
 			z01.PrintRune(' ')
 		}
